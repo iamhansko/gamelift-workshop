@@ -1,0 +1,40 @@
+# 트러블슈팅
+
+##### Q1. Kiro Workshop 문서만으로는 실습 과정을 이해하기 어렵습니다.
+
+A1. 모든 실습 과정을 녹화한 [YouTube 영상 (무음성 / 무자막)](https://youtu.be/-IjYrIwRn54)을 통해 Windows11 환경에서의 작업 과정을 더 자세히 확인할 수 있습니다.
+
+---
+
+##### Q2. 로컬 환경에서 Kiro를 설치할 수 없습니다.
+
+A2. Kiro가 설치된 Windows 서버를 생성하고 원격 연결하기 위해 [CloudFormation 스택 생성 링크](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?stackName=windows&templateURL=https://ws-assets-prod-iad-r-iad-ed304a55c2ca1aee.s3.us-east-1.amazonaws.com/1e69eb7c-e95e-4ab5-9ce9-a69e533e1e9f/rdp.yaml)를 클릭합니다.
+모든 설정의 기본값을 유지하고 [기능 및 변형] 항목을 모두 체크한 후 [스택 생성]을 선택합니다. windows 스택 상태가 **CREATE_COMPLETE**로 전환될 때까지 대기합니다.
+
+이후 windows 스택에서 출력 탭으로 이동합니다. [원격 데스크톱 연결(RDP)](C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Accessories) 프로그램을 실행하고, 옵션 표시를 엽니다. 
+[컴퓨터]에 스택 출력 `01RdpUrl` 값을 입력하고, [사용자 이름]에 스택 출력 `02Username` 값을 입력합니다. 이후 [연결]을 선택합니다.
+
+![0](/img/faq/rdp0.png)
+![1](/img/faq/rdp1.png)
+
+[비밀 번호]는 스택 출력 `03Password` 값을 입력합니다. 
+
+![2](/img/faq/rdp2.png)
+![3](/img/faq/rdp3.png)
+
+Windows 서버 원격 접속에 성공했다면, 바탕화면에 Kiro와 `01 GameServer`, `02 GameClient` 아이콘이 표시될 때까지 대기합니다. 
+모든 아이콘이 표시되었다면 `01 GameServer`와 `02 GameClient`를 차례대로 클릭합니다. 
+이후 인터넷 브라우저에서 `http://localhost:5173`에 접속하여 Spirit of Kiro 게임이 실행되었는지 확인합니다.
+
+![4](/img/faq/rdp4.png)
+
+Spot : 온디맨드 대비 60-80% 의 비용 절감 효과
+
+SQS Send Message -> DynamoDB
+```
+{ "PlayerName" : "SomeName" , "WinDiff" : 1, "LoseDiff" : 0, "ScoreDiff" : 100 }
+```
+
+---
+
+---
