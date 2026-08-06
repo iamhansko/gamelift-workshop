@@ -23,6 +23,13 @@
 
   게임 클라이언트(플레이어) 매칭 요청 시에만 게임 서버를 실행합니다. 기본적으로 240분 동안 아무 매칭 활동이 없다면 플릿은 인스턴스 0개로 스케일-인(축소)합니다.
 
+  - ***플릿(Fleet)*** : GameLift가 관리하는 EC2 인스턴스 묶음. 플릿 인스턴스는 업로드된 빌드 또는 Realtime 스크립트를 실행하여 게임 세션을 시작
+  - ***빌드(Build)*** : 각 플릿 인스턴스에 설치할 게임 서버 소프트웨어(.exe 등)을 패키징한 것
+  - ***별칭(Alias)*** : 게임 세션 대상(플릿 등)을 가리키는 추상적인 식별자
+  - ***게임 세션 큐(Game Session Queue)*** : 어느 대상(플릿 등)에 게임 세션을 배치할지 결정하는 대기열
+  - ***FlexMatch 매치메이킹 구성(Matchmaking Configuration)*** : 플레이어를 매칭하기 위한 매치메이커 설정
+  - ***FlexMatch 매치메이킹 규칙 세트(Matchmaking Rule Set)*** : 효과적인 게임 매칭을 위해 플레이어를 그룹화하는 규칙 모음
+
 - <img src="/img/icons/dynamodb.png" className="w50 round inline" /> DynamoDB : 
 
   NoSQL 데이터베이스로 플레이어 점수 및 전적을 저장합니다.
@@ -33,7 +40,7 @@
 
 - <img src="/img/icons/sqs.png" className="w50 round inline" /> SQS : 
 
-  게임 결과를 보관 및 전달하는 대기열로, 대기열의 보관 기능을 사용하면 게임 서버가 모든 게임 결과를 기억하거나 즉시 처리할 필요가 없기 때문에, 게임 대기 시간을 최소화할 수 있습니다.
+  게임 결과를 보관/전달하는 대기열로, 대기열의 보관 기능을 사용하면 게임 서버가 모든 게임 결과를 기억하거나 즉시 처리할 필요가 없기 때문에, 게임 대기 시간을 최소화할 수 있습니다.
 
 - <img src="/img/icons/lambda.png" className="w50 round inline" /> Lambda : 
 

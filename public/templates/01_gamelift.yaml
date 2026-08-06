@@ -1,0 +1,126 @@
+Resources:
+  GameLiftBuild:
+    Type: AWS::GameLift::Build
+    Properties:
+      Name: GomokuServer-Build-1
+      OperatingSystem: WINDOWS_2016
+      StorageLocation:
+        Bucket: !ImportValue GameSourceS3Bucket
+        Key: server.zip    
+        RoleArn: !ImportValue GameLiftBuildRole
+  GameLiftFleet:
+    Type: AWS::GameLift::Fleet
+    Properties:
+      Name: GomokuGameServerFleet-1
+      BuildId: !Ref GameLiftBuild
+      ComputeType: EC2
+      EC2InboundPermissions: 
+        - FromPort: 49152
+          ToPort: 60000
+          IpRange: 0.0.0.0/0
+          Protocol: TCP
+      EC2InstanceType: c5.large
+      FleetType: SPOT
+      InstanceRoleARN: !ImportValue GomokuGameLiftFleetRole
+      Locations: 
+        - Location: !Ref AWS::Region
+          LocationCapacity:
+            MinSize: 1
+            DesiredEC2Instances: 1
+            MaxSize: 3
+      RuntimeConfiguration: 
+        GameSessionActivationTimeoutSeconds: 600
+        MaxConcurrentGameSessionActivations: 2147483647
+        ServerProcesses: 
+          - ConcurrentExecutions: 50
+            LaunchPath: C:\game\Binaries\Win64\GomokuServer.exe
+  GameLiftAlias:
+    Type: AWS::GameLift::Alias
+    Properties:
+      Name: GomokuAlias
+      RoutingStrategy:
+        Type: SIMPLE
+        FleetId: !Ref GameLiftFleet
+  GameLiftQueue:
+    Type: AWS::GameLift::GameSessionQueue
+    Properties:
+      Name: gomoku-queue
+      TimeoutInSeconds: 600
+      Destinations: 
+        - DestinationArn: !GetAtt GameLiftAlias.AliasArn
+  GameLiftMatchmakingRuleSet:
+    Type: AWS::GameLift::MatchmakingRuleSet
+    Properties:
+      Name: gomoku-matchmaking-rule
+      RuleSetBody: !Sub |
+        {
+            "ruleLanguageVersion" : "1.0",
+            "playerAttributes" :
+            [
+                {
+                    "name" : "score",
+                    "type" : "number",
+                    "default" : 1000
+                }
+            ],
+            "teams" :
+            [
+                {
+                    "name" : "blue",
+                    "maxPlayers" : 1,
+                    "minPlayers" : 1
+                },
+                {
+                    "name" : "red",
+                    "maxPlayers" : 1,
+                    "minPlayers" : 1
+                }
+            ],
+            "rules" :
+            [
+                {   "name": "EqualTeamSizes",
+                    "type": "comparison",
+                    "measurements": [ "count(teams[red].players)" ],
+                    "referenceValue": "count(teams[blue].players)",
+                    "operation": "="
+                },
+                {
+                    "name" : "FairTeamSkill",
+                    "type" : "distance",
+                    "measurements" : [ "avg(teams[*].players.attributes[score])" ],
+                    "referenceValue" : "avg(flatten(teams[*].players.attributes[score]))",
+                    "maxDistance" : 300
+                }
+            ],
+            "expansions" :
+            [
+                {
+                    "target" : "rules[FairTeamSkill].maxDistance",
+                    "steps" :
+                    [
+                        {
+                            "waitTimeSeconds" : 10,
+                            "value" : 500
+                        },
+                        {
+                            "waitTimeSeconds" : 20,
+                            "value" : 800
+                        },
+                        {
+                            "waitTimeSeconds" : 30,
+                            "value" : 1000
+                        }
+                    ]
+                }
+            ]
+        }
+  GameLiftMatchmakingConfiguration:
+    Type: AWS::GameLift::MatchmakingConfiguration
+    Properties:
+      Name: GomokuMatchConfig
+      RequestTimeoutSeconds: 60
+      AcceptanceRequired: False
+      GameSessionQueueArns: 
+        - !GetAtt GameLiftQueue.Arn
+      RuleSetName: !GetAtt GameLiftMatchmakingRuleSet.Name
+      NotificationTarget: !ImportValue SnsTopic

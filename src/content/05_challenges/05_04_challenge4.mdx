@@ -1,0 +1,7 @@
+# ElastiCache - Redis
+
+ElastiCahce의 Redis 캐시는 DynamoDB 테이블의 플레이어 점수 및 전적을 임시보관(캐싱)합니다.
+S3 스코어보드는 Lambda 함수를 통해 임시보관된 Redis 캐시를 조회하고, 플레이어 정보를 HTML에 출력합니다.
+
+Redis 캐시에 연결하고 어떤 데이터가 임시저장(캐싱)되어 있는지 확인해 봅시다.
+

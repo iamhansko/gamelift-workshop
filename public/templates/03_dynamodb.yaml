@@ -1,0 +1,23 @@
+Resources:
+  GomokuPlayerInfo:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      TableName: GomokuPlayerInfo
+      AttributeDefinitions:
+        - AttributeName: PlayerName
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PlayerName
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  
+  GameRankUpdateDynamoDbTrigger:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      EventSourceArn: !GetAtt GomokuPlayerInfo.StreamArn
+      FunctionName: !ImportValue GameRankUpdate
+      StartingPosition: TRIM_HORIZON
