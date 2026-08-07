@@ -1,6 +1,5 @@
 # GameLift Servers - FlexMatch
 
-**2. GameLift Servers - FlexMatch**
 - 매치메이킹 규칙 세트를 생성하고 효과적인 플레이어 매칭이 이루어지도록 5개의 규칙을 추가합니다.
 
   - 규칙 1 : 1팀당 1플레이어로 인원수가 동일한 두 팀끼리 매칭
@@ -9,3 +8,117 @@
   - 규칙 4 : 10초(총 20초) 대기 후에도 매칭 실패할 경우, 팀 간 점수차 800점 이내로 조건 완화
   - 규칙 5 : 10초(총 30초) 대기 후에도 매칭 실패할 경우, 팀 간 점수차 1,000점 이내로 조건 완화
 - 매치메이킹 구성을 생성하고, 규칙 세트와 대기열을 연결합니다. 게임 클라이언트가 이 매치메이킹 구성으로 플레이어 매칭을 요청하면, 규칙에 따라 대기열로 요청이 전달됩니다.
+
+---
+
+1. [GameLift Servers 콘솔](https://us-east-1.console.aws.amazon.com/gameliftservers/home#home)로 이동합니다. 좌측 사이드바에서 [FlexMatch] > [매치메이킹 규칙 세트]를 선택합니다. 이후 [매치메이킹 규칙 세트 생성]을 선택합니다. 
+
+![build](/img/fleet/build14.png)
+
+2. 템플릿 선택에서 [처음부터], [다음]을 선택합니다.
+
+![build](/img/fleet/build15.png)
+
+3. 규칙 세트 설정 및 규칙 세트를 다음과 같이 입력하고 [생성]을 선택합니다.
+
+- 규칙 세트 설정
+
+  - 이름 : `gomoku-matchmaking-rule`
+
+- 규칙 세트 :
+
+  ```json copy
+  {
+      "ruleLanguageVersion" : "1.0",
+      "playerAttributes" :
+      [
+          {
+              "name" : "score",
+              "type" : "number",
+              "default" : 1000
+          }
+      ],
+      "teams" :
+      [
+          {
+              "name" : "blue",
+              "maxPlayers" : 1,
+              "minPlayers" : 1
+          },
+          {
+              "name" : "red",
+              "maxPlayers" : 1,
+              "minPlayers" : 1
+          }
+      ],
+      "rules" :
+      [
+          {   "name": "EqualTeamSizes",
+              "type": "comparison",
+              "measurements": [ "count(teams[red].players)" ],
+              "referenceValue": "count(teams[blue].players)",
+              "operation": "="
+          },
+          {
+              "name" : "FairTeamSkill",
+              "type" : "distance",
+              "measurements" : [ "avg(teams[*].players.attributes[score])" ],
+              "referenceValue" : "avg(flatten(teams[*].players.attributes[score]))",
+              "maxDistance" : 300
+          }
+      ],
+      "expansions" :
+      [
+          {
+              "target" : "rules[FairTeamSkill].maxDistance",
+              "steps" :
+              [
+                  {
+                      "waitTimeSeconds" : 10,
+                      "value" : 500
+                  },
+                  {
+                      "waitTimeSeconds" : 20,
+                      "value" : 800
+                  },
+                  {
+                      "waitTimeSeconds" : 30,
+                      "value" : 1000
+                  }
+              ]
+          }
+      ]
+  }
+  ```
+
+![build](/img/fleet/build16.png)
+
+4. 좌측 사이드바에서 [FlexMatch] > [매치메이킹 구성]를 선택합니다. 이후 [매치메이킹 구성 생성]을 선택합니다.
+
+![build](/img/fleet/build17.png)
+
+5. 매치메이킹 구성 세부 정보를 다음과 같이 입력하고 [다음]을 선택합니다.
+- 이름 : `GomokuMatchConfig`
+- 규칙 세트 : `gomoku-matchmaking-rule`
+- FlexMatch 모드 : `관리형`
+- AWS 리전 : `us-east-1`
+- 대기열 : `gomoku-queue`
+
+![build](/img/fleet/build18.png)
+
+6. 매치메이킹 설정 및 이벤트 알림 설정을 다음과 같이 입력하고 [다음]을 선택합니다.
+
+- 매치메이킹 설정 :
+
+  - 요청 제한 시간 : `60`초
+
+- 이벤트 알림 설정 :
+
+  - AWS 리전 : `us-east-1`
+  - SNS 주제 : `arn:aws:sns:us-east-1:************:gomoku-match-topic`
+
+![build](/img/fleet/build19.png)
+
+7. 검토 및 생성에서 [생성]을 선택합니다.
+
+![build](/img/fleet/build20.png)

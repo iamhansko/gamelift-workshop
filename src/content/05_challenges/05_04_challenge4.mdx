@@ -5,3 +5,27 @@ S3 스코어보드는 Lambda 함수를 통해 임시보관된 Redis 캐시를 �
 
 Redis 캐시에 연결하고 어떤 데이터가 임시저장(캐싱)되어 있는지 확인해 봅시다.
 
+
+캐시 연결
+```bash copy
+# VPC 내부에서 다음 명령어 실행
+ENDPOINT=$(aws elasticache describe-cache-clusters --cache-cluster-id gomokuranking --show-cache-node-info --query "CacheClusters[0].CacheNodes[0].Endpoint.Address" --output text)
+redis6-cli -h $ENDPOINT -p 6379
+```
+
+캐시 키 목록 확인
+```bash copy
+KEYS *
+
+1) "Rating"
+```
+
+캐시 데이터 확인
+```bash copy
+ZRANGE Rating 0 -1 WITHSCORES 
+
+1) "Amazonian"
+2) "950"
+3) "Ahro"
+4) "1100"
+```

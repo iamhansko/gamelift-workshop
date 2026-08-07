@@ -1,0 +1,26 @@
+# 게임 플레이
+
+1. [init-gamesources3bucket-************ S3 버킷](https://us-east-1.console.aws.amazon.com/s3/home)에서 클라이언트 파일(`client.zip`)을 다운로드합니다.
+
+2. `client.zip` 파일을 압축 해제합니다.
+
+<img src="/img/gamelift/client_folder.png" className="w700" />
+
+3. `Client1` 폴더에서 `GomokuClinet.exe` 파일을 실행합니다. 우클릭 후 `START`를 선택합니다.
+
+<video src="/videos/client1.mp4" controls muted width="700px"></video>
+
+4. `Client2` 폴더에서 `GomokuClinet.exe` 파일을 실행합니다. 우클릭 후 `START`를 선택합니다. 
+FlexMatch 매치메이킹 구성에 따라 `Client1`과 `Client2`의 매칭이 성립됩니다.
+
+<video src="/videos/client2.mp4" controls muted width="700px"></video>
+
+5. 승자가 결정되면, 게임이 종료됩니다. 새로운 매칭을 만들려면 각 클라이언트에서 우클릭 후 `START`를 선택합니다.
+
+<video src="/videos/game_over.mp4" controls muted width="700px"></video>
+
+6. [워크샵 대시보드](https://catalog.us-east-1.prod.workshops.aws/event/dashboard/ko-KR)로 이동합니다. 
+Event outputs에서 `03Scoreboard` 링크를 선택합니다.
+S3 스코어보드에서 승자(1000 - 50)와 패자(1000 + 100)의 점수가 업데이트 되었는지 확인합니다.
+
+<img src="/img/gamelift/s3_scoreboard.png" className="w700" />

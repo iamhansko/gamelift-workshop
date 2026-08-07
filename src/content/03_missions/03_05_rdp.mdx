@@ -1,0 +1,24 @@
+# Windows Server 원격 접속
+
+실습 환경이 Windows 운영 체제(OS)가 아닐 경우, 사전 생성된 Windows Server에 접속하여 게임을 플레이합니다.
+
+1. [Windows App](https://learn.microsoft.com/ko-kr/windows-app/get-started-connect-devices-desktops-apps?tabs=windows-avd%2Cwindows-w365%2Cwindows-devbox%2Cmacos-rds%2Cwindows-pc&pivots=remote-pc#prerequisites)을 설치 및 실행합니다.
+
+2. 우측 상단 (+) 아이콘을 선택한 후 [Add PC]를 선택합니다.
+
+<img src="/img/gamelift/rdp1.png" className="w700" />
+
+2. [워크샵 대시보드](https://catalog.us-east-1.prod.workshops.aws/event/dashboard/ko-KR)로 이동합니다. 
+Event outputs의 `02GameClientAccess`에서 Computer 이름(IP 주소)를 복사하여 PC Name에 입력합니다. 이후 [Add]를 선택합니다.
+
+<img src="/img/gamelift/rdp2.png" className="w700" />
+
+3. 추가한 PC를 선택하고, Event outputs의 `02GameClientAccess`에서 Username과 Password를 복사하여 입력합니다. 이후 [Continue]를 선택하고 Windows Server에 원격 접속합니다.
+
+<img src="/img/gamelift/rdp3.png" className="w700" />
+
+<img src="/img/gamelift/rdp4.png" className="w700" />
+
+4. [게임 플레이](/docs/03_missions/03_04_play) 가이드에 따라 `Game Client 1`과 `Game Client 2`를 실행합니다.
+
+<img src="/img/gamelift/rdp5.png" className="w700" />
