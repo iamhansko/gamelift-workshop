@@ -19,7 +19,7 @@ Resources:
           ToPort: 60000
           IpRange: 0.0.0.0/0
           Protocol: TCP
-      EC2InstanceType: c5.large
+      EC2InstanceType: c6i.large # c5.large
       FleetType: SPOT
       InstanceRoleARN: !ImportValue GomokuGameLiftFleetRole
       Locations: 
