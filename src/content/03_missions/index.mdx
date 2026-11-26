@@ -4,7 +4,6 @@
 
 - <img src="/img/icons/gamelift.png" className="w50 round inline" /> GameLift Servers Build / Fleet / Alias / Queue
 - <img src="/img/icons/gamelift.png" className="w50 round inline" /> GameLift Servers FlexMatch Matchmaking Configuration / Rule Set
-- <img src="/img/icons/dynamodb.png" className="w50 round inline" /> DynamoDB Table (GomokuPlayerInfo)
 
 ![과제](/img/gamelift/init.png)
 
@@ -24,9 +23,5 @@ GameLift Servers / Dynamo 리소스를 생성하여 게임을 완성해 주세�
   - 규칙 4 : 10초(총 20초) 대기 후에도 매칭 실패할 경우, 팀 간 점수차 800점 이내로 조건 완화
   - 규칙 5 : 10초(총 30초) 대기 후에도 매칭 실패할 경우, 팀 간 점수차 1,000점 이내로 조건 완화
 - 매치메이킹 구성을 생성하고, 규칙 세트와 대기열을 연결합니다. 게임 클라이언트가 이 매치메이킹 구성으로 플레이어 매칭을 요청하면, 규칙에 따라 대기열로 요청이 전달됩니다.
-
-**3. DynamoDB Table (GomokuPlayerInfo)**
-- PlayerName 속성을 [프라이머리 키](https://docs.aws.amazon.com/ko_kr/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html#HowItWorks.CoreComponents.PrimaryKey)로 가지는 DynamoDB 테이블을 생성합니다.
-- DynamoDB 테이블에서 다수의 [보조 인덱스](https://docs.aws.amazon.com/ko_kr/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html#HowItWorks.CoreComponents.SecondaryIndexes)를 통해 승/패 횟수와 점수 등을 저장합니다.
 
 ![완성](/img/gamelift/architecture.png)
