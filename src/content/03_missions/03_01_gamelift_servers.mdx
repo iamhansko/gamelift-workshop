@@ -12,10 +12,11 @@
 
 2. 빌드 설정을 다음과 같이 입력하고, [생성]을 선택합니다. S3 버킷과 IAM 역할은 미리 생성된 리소스를 사용합니다.
 - 이름 : `GomokuServer-Build-1`
-- 운영 체제(OS) : `Windows Server 2016`
-- 서버 SDK 버전 : `3.4.0`
-- 게임 서버 빌드 (기존 S3 버킷) : `init-gamesources3bucket-************` > `server.zip`
-- IAM 역할 : `init-GameLiftBuildRole-************`
+- 버전 : *입력 생략*
+- 운영 체제(OS) : `Windows Server 2022`
+- 서버 SDK 버전 : `5.6.3`
+- 게임 서버 빌드 : (기존 S3 버킷 사용 > S3 둘러보기) `init-gamesources3bucket-************` > `server.zip`
+- IAM 역할 : (기존 IAM 역할 선택) `init-GameLiftBuildRole-************`
 
 ![build](/img/fleet/build2.png)
 
@@ -26,7 +27,7 @@
 4. 플릿 세부 정보를 다음과 같이 입력하고, [다음]을 선택합니다. IAM 역할(인스턴스 역할)은 미리 생성된 리소스를 사용합니다. 
 - 이름 : `GomokuGameServerFleet-1`
 - 빌드 : `GomokuServer-Build-1`
-- 인스턴스 역할 : `init-GomokuGameLiftFleetRole-************`
+- 인스턴스 역할 : (기존 IAM 역할 선택) `init-GomokuGameLiftFleetRole-************`
 
 ![build](/img/fleet/build4.png)
 
