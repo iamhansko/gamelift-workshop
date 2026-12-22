@@ -1,0 +1,55 @@
+Resources:
+  SsmAssociation:
+    Type: AWS::SSM::Association
+    Properties:
+      Name: AWS-RunPowerShellScript
+      WaitForSuccessTimeoutSeconds: 120
+      Targets:
+        - Key: InstanceIds
+          Values:
+            - !ImportValue WindowsEc2
+      Parameters:
+        commands: 
+          - !Sub 
+            - |
+              $ErrorActionPreference = "Continue"
+              $ProgressPreference = "SilentlyContinue"
+
+              $WorkshopDir = "C:\ProgramData\GameliftWorkshop"
+              Set-Location $WorkshopDir\aws-gamelift-sample
+
+              (Get-Content $WorkshopDir\aws-gamelift-sample\web\main.js) -replace 'niop6gw2v0', '${RestAPI}' | Set-Content $WorkshopDir\aws-gamelift-sample\web\main.js
+              (Get-Content $WorkshopDir\aws-gamelift-sample\web\main.js) -replace 'us-east-1', '${AWS::Region}' | Set-Content $WorkshopDir\aws-gamelift-sample\web\main.js
+              aws s3 cp --recursive $WorkshopDir\aws-gamelift-sample\web\ s3://${WebS3Bucket}
+            - RestAPI: !ImportValue GomokuAPI
+
+  WebS3Bucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false
+      WebsiteConfiguration:
+        IndexDocument: index.html
+  
+  WebS3BucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      PolicyDocument:
+        Id: WebS3BucketPolicy
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal: "*"
+            Action: s3:GetObject
+            Resource: !Sub ${WebS3Bucket.Arn}/*
+      Bucket: !Ref WebS3Bucket
+
+Outputs:
+  03Scoreboard:
+    Value: !GetAtt WebS3Bucket.WebsiteURL
+    Description: Gomoku Scoreboard URL

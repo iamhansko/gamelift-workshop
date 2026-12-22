@@ -1,13 +1,19 @@
 # 트러블슈팅
 
-##### Q1.
+##### Q1. GameLift Servers 관리형 EC2 플릿이 `활성화`되지 않습니다. `GomokuGameServerFleet` 리소스 생성을 시도했으나, 해당 플릿 상태가 `활성화하는 중` 또는 `오류` 등에 갇혀 있습니다.
 
-A1.
+A1. 복구 스크립트(setup.sh)를 수행해야 합니다. 작업 절차는 다음과 같습니다.
 
----
+1. 계정 내 리소스 정리를 위해 생성했던 GameLift Servers 리소스(빌드, 플릿) 등을 모두 삭제합니다.
+2. [setup.sh](/scripts/setup.sh) 링크를 클릭하여 복구 스크립트를 다운로드합니다.
+3. AWS 콘솔에서 좌측 하단 CloudShell을 선택하고, [작업] > [파일 업로드]를 통해 다운로드받은 setup.sh 파일을 업로드합니다.
 
-##### Q2.
+![cloudshell](/img/troubleshooting/setupsh.png)
 
-A2.
+4. CloudShell 터미널에서 다음 명령어로 복구 스크립트를 실행시킵니다.
+
+![cloudshell](/img/troubleshooting/cloudshell.png)
+
+5. 복구 스크립트 작업이 완료되면 CloudFormation 스택 `init`과 `web-s3`가 재생성되어야 합니다. CloudFormation 스택에 리소스 2개가 `CREATE_COMPLETE` 상태인지 확인합니다. 모두 `CREATE_COMPLETE` 상태라면 [GameLift Servers 구성 작업](http://localhost:3000/docs/03_missions/03_01_gamelift_servers)부터 이어서 수행합니다.
 
 ---
