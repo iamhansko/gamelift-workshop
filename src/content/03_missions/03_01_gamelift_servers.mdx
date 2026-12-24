@@ -1,6 +1,6 @@
 # GameLift Servers - Fleet
 
-- Windows Server 2016 운영체제(OS)로 게임 서버 소프트웨어(server.zip)를 빌드합니다.
+- Windows Server 2022 운영체제(OS)로 게임 서버 소프트웨어(server.zip)를 빌드합니다.
 - 2vCPU와 4GiB 메모리를 보유한 인스턴스(c6i.large)로 플릿을 생성합니다. 플릿 인스턴스는 플레이어 매칭 요청량에 따라 최소 1개까지 축소, 최대 3개까지 확장 가능합니다.
 - 플릿에 대한 별칭(Alias)을 생성하고, 게임 세션 대기열로 플릿 별칭을 연결합니다. 이제 대기열에 플레이어 매칭 요청이 전달되면, 새로운 게임 세션이 활성화되고 플릿 인스턴스(게임 서버)가 이 세션을 처리합니다.
 
@@ -43,7 +43,8 @@
 
 6. 런타임 구성을 다음과 같이 입력하고, [다음]을 선택합니다. 
 - 시작 경로 : `Binaries\Win64\GomokuServer.exe` (`C:\game\Binaries\Win64\GomokuServer.exe`)
-- 동시 프로세스 : `5`
+- 시작 파라미터 : `49152`
+- 동시 프로세스 : `1`
 - EC2 포트 설정 :
   
   - 유형 : `사용자 지정 TCP`
@@ -58,22 +59,28 @@
 
 ![build](/img/fleet/build8.png)
 
-8. 좌측 사이드바에서 [호스팅] > [별칭]을 선택합니다. 이후 [별칭 생성]을 선택합니다.
+8. [크기 조정] 탭 > [크기 조정 용량]에서 us-east-1 위치를 선택하고, [편집]을 선택합니다. 이후 [최소 크기]는 `1`, [최대 크기]는 `5`로 수정하고 [확인]을 선택합니다.
+
+![scaling policy](/img/fleet/fleet_scaling_policy_2.png)
+
+![scaling policy](/img/fleet/fleet_scaling_policy_1.png)
+
+9. 좌측 사이드바에서 [호스팅] > [별칭]을 선택합니다. 이후 [별칭 생성]을 선택합니다.
 
 ![build](/img/fleet/build9.png)
 
-9. 별칭 설정을 다음과 같이 입력하고 [생성]을 선택합니다.
+10. 별칭 설정을 다음과 같이 입력하고 [생성]을 선택합니다.
 - 이름 : `GomokuAlias`
 - 라우팅 유형 : `단순`
 - 플릿 : `GomokuGameServerFleet-1`
 
 ![build](/img/fleet/build10.png)
 
-10. 좌측 사이드바에서 [호스팅] > [대기열]을 선택합니다. 이후 [대기열 생성]을 선택합니다.
+11. 좌측 사이드바에서 [호스팅] > [대기열]을 선택합니다. 이후 [대기열 생성]을 선택합니다.
 
 ![build](/img/fleet/build11.png)
 
-11. 대기열 설정을 다음과 같이 입력하고 [생성]을 선택합니다.
+12. 대기열 설정을 다음과 같이 입력하고 [생성]을 선택합니다.
 - 이름 : `gomoku-queue`
 - 제한 시간 : `600`초
 - 대상 순서 :
@@ -88,7 +95,7 @@
 
 > [!NOTE]
 >
-> 1~11 단계의 리소스 생성 작업을 CloudFormation 스택 생성으로 대체할 수 있습니다. 스택 생성 링크는 아래와 같습니다.
+> 1~12 단계의 리소스 생성 작업을 CloudFormation 스택 생성으로 대체할 수 있습니다. 스택 생성 링크는 아래와 같습니다.
 > 
 > ---
 > <a href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/quickcreate?templateURL=https%3A%2F%2Fws-assets-prod-iad-r-icn-ced060f0d38bc0b0.s3.ap-northeast-2.amazonaws.com%2F2b1fff8b-b241-41a4-88a6-48e0809d378b%2F01_gamelift_fleet.yaml&stackName=fleet" target="_blank">

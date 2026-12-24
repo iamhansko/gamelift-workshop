@@ -911,14 +911,6 @@ Resources:
           SQS_REGION = ${AWS::Region}
           SQS_ENDPOINT = ${GameResultQueue.QueueUrl}
           ROLE_ARN = ${GomokuGameLiftFleetRole.Arn}
-          '@ | Out-File -FilePath $WorkshopDir\aws-gamelift-sample\bin\FlexMatch\config.ini -Encoding ascii
-              @'
-          [config]
-          GAME_PORT = 0
-          # GameResult SQS
-          SQS_REGION = ${AWS::Region}
-          SQS_ENDPOINT = ${GameResultQueue.QueueUrl}
-          ROLE_ARN = ${GomokuGameLiftFleetRole.Arn}
           '@ | Out-File -FilePath $WorkshopDir\aws-gamelift-sample\bin\FlexMatch\GomokuServer\Binaries\Win64\config.ini -Encoding ascii
               Set-Location $WorkshopDir\aws-gamelift-sample\bin\FlexMatch\GomokuServer
               Compress-Archive -Path .\* -DestinationPath .\server.zip -Force

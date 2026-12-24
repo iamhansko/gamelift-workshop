@@ -3,7 +3,8 @@ Resources:
     Type: AWS::GameLift::Build
     Properties:
       Name: GomokuServer-Build-1
-      OperatingSystem: WINDOWS_2016
+      OperatingSystem: WINDOWS_2022
+      ServerSdkVersion: 5.6.3
       StorageLocation:
         Bucket: !ImportValue GameSourceS3Bucket
         Key: server.zip    
@@ -27,13 +28,14 @@ Resources:
           LocationCapacity:
             MinSize: 1
             DesiredEC2Instances: 1
-            MaxSize: 3
+            MaxSize: 5
       RuntimeConfiguration: 
         GameSessionActivationTimeoutSeconds: 600
         MaxConcurrentGameSessionActivations: 2147483647
         ServerProcesses: 
-          - ConcurrentExecutions: 50
+          - ConcurrentExecutions: 1
             LaunchPath: C:\game\Binaries\Win64\GomokuServer.exe
+            Parameters: "49152"
   GameLiftAlias:
     Type: AWS::GameLift::Alias
     Properties:
