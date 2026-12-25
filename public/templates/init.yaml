@@ -113,6 +113,8 @@ Resources:
               Value: !Sub private-rt-${Az}
       Natgateway${Az}ElasticIp:
         Type: AWS::EC2::EIP
+        DependsOn:
+          - VpcInternetGatewayAttachment
       NatGateway${Az}:
         Type: AWS::EC2::NatGateway
         Properties:
@@ -745,6 +747,8 @@ Resources:
       ResourceSignal:
         Count: '1'                
         Timeout: PT30M
+    DependsOn:
+      - VpcInternetGatewayAttachment
     Properties:
       ImageId: !Ref WindowsServerAmiId
       InstanceType: m5.2xlarge

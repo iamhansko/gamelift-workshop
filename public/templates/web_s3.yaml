@@ -18,8 +18,8 @@ Resources:
               $WorkshopDir = "C:\ProgramData\GameliftWorkshop"
               Set-Location $WorkshopDir\aws-gamelift-sample
 
-              (Get-Content $WorkshopDir\aws-gamelift-sample\web\main.js) -replace 'niop6gw2v0', '${RestAPI}' | Set-Content $WorkshopDir\aws-gamelift-sample\web\main.js
-              (Get-Content $WorkshopDir\aws-gamelift-sample\web\main.js) -replace 'us-east-1', '${AWS::Region}' | Set-Content $WorkshopDir\aws-gamelift-sample\web\main.js
+              $MainJs = Join-Path $WorkshopDir 'aws-gamelift-sample\web\main.js'
+              (Get-Content -LiteralPath $MainJs -Raw) -replace 'https://[a-z0-9-]+\.execute-api\.[a-z0-9-]+\.amazonaws\.com/prod/[A-Za-z0-9_-]+', "https://${RestAPI}.execute-api.${AWS::Region}.amazonaws.com/prod/ranking" | Set-Content -LiteralPath $MainJs -Encoding UTF8
               aws s3 cp --recursive $WorkshopDir\aws-gamelift-sample\web\ s3://${WebS3Bucket}
             - RestAPI: !ImportValue GomokuAPI
 
